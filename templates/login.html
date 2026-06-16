@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader Studio - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="apple-touch-icon" href="/static/pwa_icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="circle-glow circle-glow-1"></div>
+    <div class="circle-glow circle-glow-2"></div>
+
+    <div class="auth-container">
+        {% if show_register %}
+        <!-- Registration Card -->
+        <div class="auth-card" id="register-card">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Join the Ultimate Downloader & Creator Studio</p>
+            
+            {% if register_error %}
+            <div class="alert alert-error">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                {{ register_error }}
+            </div>
+            {% endif %}
+
+            {% if register_success %}
+            <div class="alert alert-success">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                {{ register_success }}
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('register') }}" method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="reg-username">Username</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="text" id="reg-username" name="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="password" id="reg-password" name="password" placeholder="Create a password" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="password" id="reg-confirm-password" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+                <button class="auth-btn" type="submit">Sign Up</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign In</a></p>
+        </div>
+        {% else %}
+        <!-- Login Card -->
+        <div class="auth-card" id="login-card">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to your Youtube Downloader account</p>
+            
+            {% if error %}
+            <div class="alert alert-error">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <button class="auth-btn" type="submit">Sign In</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Create Account</a></p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/service-worker.js')
+                    .then(reg => console.log('ServiceWorker registration successful with scope: ', reg.scope))
+                    .catch(err => console.error('ServiceWorker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>

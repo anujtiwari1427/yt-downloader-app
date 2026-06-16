@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader & Creator Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="apple-touch-icon" href="/static/pwa_icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Lucide Icons for premium visual experience -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="circle-glow circle-glow-1"></div>
+    <div class="circle-glow circle-glow-2"></div>
+
+    <!-- Top Navigation -->
+    <header class="app-header">
+        <div class="logo-container">
+            <span class="logo-icon"><i data-lucide="youtube"></i></span>
+            <span class="logo-text">CreatorStudio</span>
+        </div>
+        <div class="nav-user">
+            <div class="user-badge">
+                <span class="badge-dot"></span>
+                <span>Hello, <strong>{{ username }}</strong></span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                <i data-lucide="log-out" style="width: 16px; height: 16px; display: inline; vertical-align: middle; margin-right: 4px;"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-layout">
+        
+        <!-- Search URL section -->
+        <section class="search-section">
+            <h1 class="search-headline">Convert YouTube to High Quality, MP3, & Shorts</h1>
+            <p class="search-subline">Paste any YouTube video link to start editing, downloading, and generating captions.</p>
+            <form class="search-form" id="search-form">
+                <input type="url" class="url-input" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required>
+                <button type="submit" class="search-btn" id="search-btn">
+                    <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                    <span>Fetch Video</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Dynamic Workspace Panel (Visible when video loaded) -->
+        <section class="workspace-panel" id="workspace-panel" style="display: none;">
+            
+            <!-- Left Panel: Metadata Preview -->
+            <div class="panel-card metadata-preview">
+                <h3 class="option-section-title">Video Info</h3>
+                <div class="thumbnail-container">
+                    <img src="" id="video-thumbnail" class="thumbnail-img" alt="Video Thumbnail">
+                    <span class="duration-tag" id="video-duration">0:00</span>
+                </div>
+                <h2 class="video-info-title" id="video-title">Video Title</h2>
+                <div class="video-info-author" id="video-author">Channel Name</div>
+                <div class="video-info-desc" id="video-desc">No description available.</div>
+            </div>
+
+            <!-- Right Panel: Configurations & Actions -->
+            <div class="panel-card config-preview">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="video-tab">
+                        <i data-lucide="video" style="width: 16px; height: 16px;"></i> Standard Video
+                    </button>
+                    <button class="tab-btn" data-tab="mp3-tab">
+                        <i data-lucide="music" style="width: 16px; height: 16px;"></i> MP3 Audio
+                    </button>
+                    <button class="tab-btn" data-tab="shorts-tab">
+                        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i> Shorts Creator
+                    </button>
+                </div>
+
+                <!-- Video Tab Content -->
+                <div class="tab-content active" id="video-tab">
+                    <div>
+                        <h4 class="option-section-title">Select Quality</h4>
+                        <div class="quality-grid">
+                            <div class="quality-option selected" data-quality="best">
+                                <div class="quality-name">Best Quality</div>
+                                <div class="quality-desc">Max Resolution</div>
+                            </div>
+                            <div class="quality-option" data-quality="1080p">
+                                <div class="quality-name">1080p</div>
+                                <div class="quality-desc">Full HD</div>
+                            </div>
+                            <div class="quality-option" data-quality="720p">
+                                <div class="quality-name">720p</div>
+                                <div class="quality-desc">HD</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caption Checkbox Card -->
+                    <div class="checkbox-card" id="video-captions-card">
+                        <div class="custom-checkbox"></div>
+                        <div class="checkbox-label-wrapper">
+                            <span class="checkbox-title">Add Auto-Generated AI Captions</span>
+                            <span class="checkbox-desc">Transcribe audio with Whisper and burn subtitles directly into video.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MP3 Audio Tab Content -->
+                <div class="tab-content" id="mp3-tab">
+                    <p class="checkbox-desc" style="font-size: 0.95rem; margin-bottom: 1rem;">
+                        This will download the audio track of the video and convert it to a high-quality (up to 320kbps) standard MP3 file.
+                    </p>
+                    <div class="checkbox-card checked" style="pointer-events: none; border-color: var(--accent-purple);">
+                        <i data-lucide="headphones" style="color: var(--accent-purple); width: 22px; height: 22px;"></i>
+                        <div class="checkbox-label-wrapper">
+                            <span class="checkbox-title">High Quality MP3 Export</span>
+                            <span class="checkbox-desc">Optimized compression formats with correct audio tag mappings.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shorts Creator Tab Content -->
+                <div class="tab-content" id="shorts-tab">
+                    <div>
+                        <h4 class="option-section-title">Canvas Formatting Style</h4>
+                        <div class="shorts-config-grid">
+                            <div class="shorts-style-card selected" data-style="crop">
+                                <div class="style-icon-preview">
+                                    <div class="crop-preview-box"></div>
+                                </div>
+                                <div class="style-title">Center Crop (9:16)</div>
+                                <div class="style-desc">Crops the center focus of the landscape video.</div>
+                            </div>
+                            <div class="shorts-style-card" data-style="blur">
+                                <div class="style-icon-preview">
+                                    <div class="blur-preview-box"></div>
+                                </div>
+                                <div class="style-title">Blur Padding (9:16)</div>
+                                <div class="style-desc">Fits video with blurred background. No details lost.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trim Sliders -->
+                    <div class="trim-slider-wrapper">
+                        <h4 class="option-section-title" style="margin-bottom: 0;">Trim Settings (Max 60s)</h4>
+                        
+                        <div>
+                            <div class="trim-header">
+                                <span>Start Offset</span>
+                                <span class="trim-value" id="start-time-val">0s</span>
+                            </div>
+                            <div class="slider-container" style="margin-top: 0.5rem;">
+                                <input type="range" class="custom-slider" id="shorts-start-time" min="0" max="100" value="0">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="trim-header">
+                                <span>Clip Duration</span>
+                                <span class="trim-value" id="duration-val" style="color: var(--accent-purple);">30s</span>
+                            </div>
+                            <div class="slider-container" style="margin-top: 0.5rem;">
+                                <input type="range" class="custom-slider duration-slider" id="shorts-duration" min="5" max="60" value="30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caption Checkbox Card for Shorts -->
+                    <div class="checkbox-card" id="shorts-captions-card">
+                        <div class="custom-checkbox"></div>
+                        <div class="checkbox-label-wrapper">
+                            <span class="checkbox-title">Add Auto-Generated AI Captions</span>
+                            <span class="checkbox-desc">Burn captions into the Short video (recommended for mobile viewer engagement).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process CTA Button -->
+                <button class="action-btn" id="process-btn">
+                    <i data-lucide="download-cloud" style="width: 20px; height: 20px;"></i>
+                    <span id="process-btn-text">Generate & Download</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress Status Modal overlay -->
+        <section class="progress-modal" id="progress-modal">
+            <div class="progress-card">
+                <div class="spinner-container">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring-inner"></div>
+                </div>
+                <div class="progress-text" id="progress-status">Initializing process...</div>
+                <div class="progress-step-detail" id="progress-detail">Fetching streams...</div>
+                
+                <div class="progressbar-bg">
+                    <div class="progressbar-fill" id="progressbar-fill"></div>
+                </div>
+                <div class="progress-percentage" id="progress-percent">0%</div>
+            </div>
+        </section>
+
+        <!-- Downloads History Gallery -->
+        <section class="downloads-section">
+            <h2 class="section-title">
+                <i data-lucide="folder-down" style="color: var(--accent-cyan);"></i> Downloads Gallery
+            </h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <div class="gallery-empty" id="gallery-empty">
+                    <p>No downloads completed yet. Process a YouTube video to see it here.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Initialize Lucide icons on page load
+        lucide.createIcons();
+
+        // Register PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/service-worker.js')
+                    .then(reg => console.log('ServiceWorker registration successful with scope: ', reg.scope))
+                    .catch(err => console.error('ServiceWorker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>
