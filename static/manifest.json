@@ -1,12 +1,14 @@
 {
-  "name": "CreatorStudio YouTube Downloader",
+  "name": "CreatorStudio - YouTube Downloader & AI Shorts Maker",
   "short_name": "CreatorStudio",
-  "description": "Download and trim YouTube videos to high quality, MP3, and vertical Shorts with AI captions.",
+  "description": "Download 1080p/4K YouTube videos, 320kbps MP3s, and convert videos into viral 9:16 Shorts, Reels, and TikTok clips with smart crop & captions.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0b10",
-  "theme_color": "#8b5cf6",
-  "orientation": "portrait-primary",
+  "background_color": "#080c14",
+  "theme_color": "#00d2ff",
+  "orientation": "any",
+  "categories": ["video", "multimedia", "productivity", "utilities"],
   "icons": [
     {
       "src": "/static/pwa_icons/icon-192.png",
@@ -19,6 +21,26 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shorts Studio (9:16)",
+      "short_name": "Shorts",
+      "url": "/#shorts-tab",
+      "icons": [{ "src": "/static/pwa_icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Convert to MP3",
+      "short_name": "MP3",
+      "url": "/#mp3-tab",
+      "icons": [{ "src": "/static/pwa_icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "HD Thumbnail Grabber",
+      "short_name": "Thumbnails",
+      "url": "/#thumb-tab",
+      "icons": [{ "src": "/static/pwa_icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

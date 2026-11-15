@@ -3,28 +3,96 @@ import uuid
 import threading
 import time
 import json
+import urllib.parse
+import requests
 from flask import Flask, request, jsonify, render_template, redirect, url_for, session, Response, send_from_directory
 from database import create_user, verify_user
 import downloader
 
 app = Flask(__name__)
-app.secret_key = os.getenv('SECRET_KEY', 'antigravity_youtube_downloader_secret_key_12345')
+app.secret_key = os.getenv('SECRET_KEY', 'creatorstudio_secret_key_8f93a0c4e12d')
 
-# Helper decorator to restrict pages to logged-in users
-def login_required(f):
-    from functools import wraps
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'username' not in session:
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
+# Enable CORS headers for API routes
+@app.after_request
+def add_cors_headers(response):
+    response.headers['Access-Control-Allow-Origin'] = '*'
+    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Range'
+    return response
 
+# Homepage: Open to all visitors (Guest Mode by default for instant downloads & 100% SEO indexing)
 @app.route('/')
-@login_required
 def dashboard():
-    return render_template('dashboard.html', username=session['username'])
+    username = session.get('username')
+    return render_template('dashboard.html', username=username)
 
+# SEO: robots.txt
+@app.route('/robots.txt')
+def robots():
+    content = """User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /downloads/
+
+Sitemap: https://creatorstudio.app/sitemap.xml
+"""
+    return Response(content, mimetype='text/plain')
+
+# SEO: sitemap.xml
+@app.route('/sitemap.xml')
+def sitemap():
+    content = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://creatorstudio.app/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://creatorstudio.app/#shorts-studio</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://creatorstudio.app/#video-downloader</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://creatorstudio.app/#mp3-converter</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://creatorstudio.app/#thumbnail-grabber</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://creatorstudio.app/#tag-extractor</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+"""
+    return Response(content, mimetype='application/xml')
+
+# PWA: Manifest & Service Worker route helpers
+@app.route('/manifest.json')
+def pwa_manifest():
+    return send_from_directory('static', 'manifest.json', mimetype='application/manifest+json')
+
+@app.route('/service-worker.js')
+def service_worker():
+    return send_from_directory('static', 'service-worker.js', mimetype='application/javascript')
+
+# User Authentication Routes
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if 'username' in session:
@@ -71,21 +139,66 @@ def register():
 @app.route('/logout')
 def logout():
     session.pop('username', None)
-    return redirect(url_for('login'))
+    return redirect(url_for('dashboard'))
 
+# API: Fetch comprehensive video metadata, stream links, thumbnails, tags
 @app.route('/api/metadata', methods=['POST'])
-@login_required
 def get_metadata():
     data = request.get_json() or {}
     url = data.get('url')
     if not url:
-        return jsonify({'error': 'URL is required'}), 400
+        return jsonify({'error': 'YouTube URL is required'}), 400
     
     metadata = downloader.fetch_metadata(url)
+    if 'error' in metadata and not metadata.get('id'):
+        return jsonify(metadata), 400
     return jsonify(metadata)
 
+# API: Fetch YouTube timed captions for browser rendering
+@app.route('/api/subtitles', methods=['POST'])
+def get_subtitles():
+    data = request.get_json() or {}
+    url = data.get('url')
+    lang = data.get('lang', 'en')
+    if not url:
+        return jsonify({'error': 'URL is required'}), 400
+        
+    sub_data = downloader.fetch_subtitles(url, lang=lang)
+    return jsonify(sub_data)
+
+# API: Stream proxy for HTML5 Canvas / Video preview (avoids CORS canvas tainting)
+@app.route('/api/stream-proxy')
+def stream_proxy():
+    stream_url = request.args.get('url')
+    if not stream_url:
+        return jsonify({'error': 'Stream URL parameter is required'}), 400
+        
+    try:
+        # Forward range headers for smooth scrubbing
+        headers = {}
+        if 'Range' in request.headers:
+            headers['Range'] = request.headers['Range']
+            
+        req = requests.get(stream_url, headers=headers, stream=True, timeout=10)
+        
+        def generate():
+            for chunk in req.iter_content(chunk_size=65536):
+                if chunk:
+                    yield chunk
+                    
+        res = Response(generate(), status=req.status_code, content_type=req.headers.get('Content-Type', 'video/mp4'))
+        if 'Content-Range' in req.headers:
+            res.headers['Content-Range'] = req.headers['Content-Range']
+        if 'Content-Length' in req.headers:
+            res.headers['Content-Length'] = req.headers['Content-Length']
+        res.headers['Accept-Ranges'] = 'bytes'
+        res.headers['Access-Control-Allow-Origin'] = '*'
+        return res
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+# API: Start background download (for local / server deployment)
 @app.route('/api/download', methods=['POST'])
-@login_required
 def start_download():
     data = request.get_json() or {}
     url = data.get('url')
@@ -95,50 +208,54 @@ def start_download():
     trim_duration = float(data.get('trim_duration', 30))
     short_style = data.get('short_style', 'crop') # 'crop', 'blur'
     add_captions = bool(data.get('add_captions', False))
+    caption_style = data.get('caption_style', 'hormozi')
     
     if not url or not download_type:
         return jsonify({'error': 'URL and download type are required'}), 400
         
     task_id = uuid.uuid4().hex
     
-    # Initialize task status
     downloader.update_status(task_id, status="Starting background task...", percent=0, step="start")
     
-    # Run the processing in a separate background thread
     thread = threading.Thread(
         target=downloader.process_download,
-        args=(url, download_type, quality, trim_start, trim_duration, short_style, add_captions, task_id)
+        args=(url, download_type, quality, trim_start, trim_duration, short_style, add_captions, task_id, caption_style)
     )
     thread.daemon = True
     thread.start()
     
     return jsonify({'task_id': task_id})
 
+# API: Server-Sent Events (SSE) progress listener
 @app.route('/api/progress/<task_id>')
-@login_required
 def task_progress(task_id):
     def event_stream():
-        while True:
+        max_checks = 300 # 5 minutes max
+        count = 0
+        while count < max_checks:
             status = downloader.tasks_status.get(task_id)
             if not status:
-                yield f"data: {json.dumps({'status': 'Task not found', 'percent': 0, 'step': 'error'})}\n\n"
-                break
+                yield f"data: {json.dumps({'status': 'Task not found or initialized', 'percent': 0, 'step': 'init'})}\n\n"
+                time.sleep(1)
+                count += 1
+                continue
                 
             yield f"data: {json.dumps(status)}\n\n"
             
-            if status['step'] in ['done', 'error']:
+            if status.get('step') in ['done', 'error']:
                 break
                 
             time.sleep(1)
+            count += 1
             
     return Response(event_stream(), mimetype='text/event-stream')
 
+# Serve completed downloads
 @app.route('/downloads/<filename>')
-@login_required
 def serve_download(filename):
-    # Sanitize file name to prevent path traversal
     filename = os.path.basename(filename)
     return send_from_directory(downloader.DOWNLOADS_DIR, filename, as_attachment=True)
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=True, host='0.0.0.0', port=port)

@@ -60,5 +60,8 @@ def verify_user(username, password):
         return True
     return False
 
-# Automatically initialize database when database.py is loaded
-init_db()
+# Automatically initialize database when database.py is loaded (safe on serverless)
+try:
+    init_db()
+except Exception as e:
+    print(f"Database initialization notice: {e}")

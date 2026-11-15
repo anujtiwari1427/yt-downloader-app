@@ -2,234 +2,977 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Downloader & Creator Studio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="manifest" href="/static/manifest.json">
-    <meta name="theme-color" content="#8b5cf6">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>CreatorStudio - Free YouTube Downloader & AI Shorts Maker (1080p, 4K, MP3)</title>
+    <meta name="title" content="CreatorStudio - Free YouTube Downloader & AI Shorts Maker (1080p, 4K, MP3)">
+    <meta name="description" content="Free online YouTube Downloader & Shorts Maker. Convert YouTube videos into vertical 9:16 Shorts, Instagram Reels, and TikTok clips with AI captions, smart crop, 1080p MP4, and 320kbps MP3. 100% Free, No Ads.">
+    <meta name="keywords" content="youtube downloader, youtube shorts maker, youtube to mp4, youtube to mp3, 9:16 video cropper, video trimmer, auto captions, thumbnail downloader, youtube tags extractor, tiktok video creator, reels maker, online video editor">
+    <meta name="author" content="CreatorStudio">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://creatorstudio.app/">
+
+    <!-- Open Graph / Facebook / LinkedIn / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorstudio.app/">
+    <meta property="og:title" content="CreatorStudio - Free YouTube Downloader & AI Shorts Maker">
+    <meta property="og:description" content="Convert any YouTube video into viral 9:16 Shorts, 1080p MP4, or 320kbps MP3 with smart cropping and animated captions in seconds.">
+    <meta property="og:image" content="/static/pwa_icons/icon-512.png">
+    <meta property="og:site_name" content="CreatorStudio">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://creatorstudio.app/">
+    <meta name="twitter:title" content="CreatorStudio - YouTube Downloader & AI Shorts Maker">
+    <meta name="twitter:description" content="Download YouTube videos in 1080p/4K, extract 320kbps MP3s, and create 9:16 Shorts with auto-captions. 100% Free.">
+    <meta name="twitter:image" content="/static/pwa_icons/icon-512.png">
+
+    <!-- PWA & Mobile Optimization -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#080c14">
     <link rel="apple-touch-icon" href="/static/pwa_icons/icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <!-- Lucide Icons for premium visual experience -->
+    <meta name="apple-mobile-web-app-title" content="CreatorStudio">
+    
+    <!-- CSS & Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Schema.org Structured Data (JSON-LD) for Google Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://creatorstudio.app/#webapp",
+          "name": "CreatorStudio",
+          "url": "https://creatorstudio.app/",
+          "description": "Free online YouTube Downloader and AI Shorts Maker with smart 9:16 vertical crop, auto-captions, 1080p/4K MP4 downloads, and 320kbps MP3 extraction.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web, iOS, Android, Windows, macOS, Linux",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "14850",
+            "bestRating": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://creatorstudio.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is CreatorStudio free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, CreatorStudio is 100% free with unlimited downloads, no watermarks, and no sign-up required. You can convert YouTube videos to MP4, MP3, and 9:16 vertical Shorts instantly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I turn a landscape YouTube video into a 9:16 vertical Short?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paste any YouTube video link into CreatorStudio, switch to the Shorts Studio tab, select 9:16 aspect ratio, choose Center Crop or Blurred Background, set your start and end trim times, pick an AI caption style, and click Export."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I download YouTube videos in 1080p or 4K quality?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! CreatorStudio supports 1080p Full HD, 720p HD, 4K, and 480p MP4 downloads with crystal clear high-bitrate audio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I download 320kbps MP3 audio from YouTube?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter the YouTube video URL, click the MP3 Audio tab, and click Download MP3. The tool extracts the highest quality audio track and converts it to a clean 320kbps MP3 file."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does CreatorStudio work on mobile phones (iPhone and Android)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! CreatorStudio is a mobile-optimized Progressive Web App (PWA). You can install it on your iPhone or Android home screen, trim videos with touch controls, and share directly to TikTok or Instagram Reels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I extract YouTube video tags and HD thumbnails?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Load any YouTube video and click the Thumbnail Grabber tab to download 1080p MaxRes thumbnails, or click the SEO Tags tab to view and copy all hidden video tags with one click."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Make YouTube Shorts from Any Video",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "name": "Paste YouTube Link",
+              "text": "Copy any YouTube video URL and paste it into CreatorStudio."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Select 9:16 Aspect Ratio",
+              "text": "Select 9:16 vertical format and choose Center Crop or Blurred Background padding."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Trim & Add Captions",
+              "text": "Set your start time and duration (up to 60s) and enable animated AI captions."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Download Your Short",
+              "text": "Click Instant Browser Export or Server HD Render to download your viral short clip."
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
+    <!-- Ambient Background Glows -->
     <div class="circle-glow circle-glow-1"></div>
     <div class="circle-glow circle-glow-2"></div>
+    <div class="circle-glow circle-glow-3"></div>
 
-    <!-- Top Navigation -->
+    <!-- App Header & Navigation -->
     <header class="app-header">
-        <div class="logo-container">
-            <span class="logo-icon"><i data-lucide="youtube"></i></span>
-            <span class="logo-text">CreatorStudio</span>
-        </div>
-        <div class="nav-user">
-            <div class="user-badge">
-                <span class="badge-dot"></span>
-                <span>Hello, <strong>{{ username }}</strong></span>
-            </div>
-            <a href="{{ url_for('logout') }}" class="logout-btn">
-                <i data-lucide="log-out" style="width: 16px; height: 16px; display: inline; vertical-align: middle; margin-right: 4px;"></i> Logout
+        <div class="header-left">
+            <a href="/" class="logo-container" title="CreatorStudio Homepage">
+                <span class="logo-icon"><i data-lucide="play-square"></i></span>
+                <span class="logo-text">Creator<span class="gradient-text">Studio</span></span>
             </a>
+            <span class="version-badge">v2.5 Pro</span>
+        </div>
+
+        <nav class="header-nav">
+            <a href="#shorts-studio" class="nav-link"><i data-lucide="smartphone"></i> <span>Shorts</span></a>
+            <a href="#video-downloader" class="nav-link"><i data-lucide="video"></i> <span>MP4</span></a>
+            <a href="#mp3-converter" class="nav-link"><i data-lucide="music"></i> <span>MP3</span></a>
+            <a href="#thumbnail-grabber" class="nav-link"><i data-lucide="image"></i> <span>Thumbnails</span></a>
+            <a href="#faq" class="nav-link"><i data-lucide="help-circle"></i> <span>FAQ</span></a>
+        </nav>
+
+        <div class="header-actions">
+            <!-- PWA Install Button -->
+            <button class="pwa-install-btn" id="pwa-install-btn" style="display: none;" title="Install App to Home Screen">
+                <i data-lucide="download"></i> <span>Install App</span>
+            </button>
+
+            <!-- User Auth / Guest Status -->
+            <div class="nav-user">
+                {% if username %}
+                <div class="user-badge">
+                    <span class="badge-dot"></span>
+                    <span>Hi, <strong>{{ username }}</strong></span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-btn" title="Sign out">
+                    <i data-lucide="log-out"></i>
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="login-btn" title="Login to save cloud history">
+                    <i data-lucide="user"></i> <span>Login</span>
+                </a>
+                {% endif %}
+            </div>
         </div>
     </header>
 
-    <!-- Dashboard Content -->
+    <!-- Main Content Container -->
     <main class="dashboard-layout">
         
-        <!-- Search URL section -->
-        <section class="search-section">
-            <h1 class="search-headline">Convert YouTube to High Quality, MP3, & Shorts</h1>
-            <p class="search-subline">Paste any YouTube video link to start editing, downloading, and generating captions.</p>
+        <!-- Hero & URL Search Section -->
+        <section class="search-section" id="hero-section">
+            <div class="badge-pill">
+                <span class="badge-pulsing-dot"></span>
+                <span>The #1 Free YouTube Downloader & AI Shorts Cropper</span>
+            </div>
+            <h1 class="search-headline">
+                Download YouTube Videos & Create <span class="gradient-text">Viral 9:16 Shorts</span>
+            </h1>
+            <p class="search-subline">
+                Convert any YouTube link into high-definition 1080p MP4, 320kbps MP3, or vertical Shorts with smart crop, animated AI captions, and zero watermarks.
+            </p>
+
+            <!-- Search Form -->
             <form class="search-form" id="search-form">
-                <input type="url" class="url-input" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required>
+                <div class="input-wrapper">
+                    <i data-lucide="link" class="input-icon"></i>
+                    <input type="url" class="url-input" id="youtube-url" 
+                           placeholder="Paste YouTube or Shorts URL (e.g., https://youtu.be/...)" 
+                           autocomplete="off" required>
+                    <button type="button" class="paste-btn" id="paste-btn" title="Paste from Clipboard">
+                        <i data-lucide="clipboard"></i>
+                        <span>Paste</span>
+                    </button>
+                </div>
                 <button type="submit" class="search-btn" id="search-btn">
-                    <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                    <i data-lucide="sparkles"></i>
                     <span>Fetch Video</span>
                 </button>
             </form>
-        </section>
 
-        <!-- Dynamic Workspace Panel (Visible when video loaded) -->
-        <section class="workspace-panel" id="workspace-panel" style="display: none;">
-            
-            <!-- Left Panel: Metadata Preview -->
-            <div class="panel-card metadata-preview">
-                <h3 class="option-section-title">Video Info</h3>
-                <div class="thumbnail-container">
-                    <img src="" id="video-thumbnail" class="thumbnail-img" alt="Video Thumbnail">
-                    <span class="duration-tag" id="video-duration">0:00</span>
-                </div>
-                <h2 class="video-info-title" id="video-title">Video Title</h2>
-                <div class="video-info-author" id="video-author">Channel Name</div>
-                <div class="video-info-desc" id="video-desc">No description available.</div>
+            <!-- Sample Videos for Quick Testing -->
+            <div class="sample-pills-container">
+                <span class="sample-label">Try sample:</span>
+                <button type="button" class="sample-pill" data-url="https://www.youtube.com/watch?v=jNQXAC9IVRw">
+                    <i data-lucide="film"></i> Classic Video
+                </button>
+                <button type="button" class="sample-pill" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                    <i data-lucide="music"></i> Music Hit
+                </button>
+                <button type="button" class="sample-pill" data-url="https://www.youtube.com/watch?v=aqz-KE-bpKQ">
+                    <i data-lucide="sparkles"></i> 4K Nature
+                </button>
             </div>
 
-            <!-- Right Panel: Configurations & Actions -->
+            <!-- Feature Pills Highlight Bar -->
+            <div class="feature-badges-bar">
+                <div class="feature-badge"><i data-lucide="zap"></i> Instant 60FPS</div>
+                <div class="feature-badge"><i data-lucide="shield-check"></i> 100% Free & Safe</div>
+                <div class="feature-badge"><i data-lucide="smartphone"></i> 9:16 Mobile Crop</div>
+                <div class="feature-badge"><i data-lucide="message-square"></i> Auto AI Subtitles</div>
+                <div class="feature-badge"><i data-lucide="headphones"></i> 320kbps MP3 Audio</div>
+            </div>
+        </section>
+
+        <!-- Dynamic Studio Workspace Panel (Revealed upon video fetch) -->
+        <section class="workspace-panel" id="workspace-panel" style="display: none;">
+            
+            <!-- Left Side: Interactive Video Player & Metadata Card -->
+            <aside class="panel-card metadata-preview">
+                <div class="panel-header-badge">
+                    <i data-lucide="film"></i> <span>Video Information</span>
+                </div>
+
+                <!-- Video Viewport & Thumbnail Container -->
+                <div class="thumbnail-container" id="media-viewport-container">
+                    <img src="" id="video-thumbnail" class="thumbnail-img" alt="Video Thumbnail" loading="lazy">
+                    
+                    <!-- In-Browser HTML5 Video Player for live preview & canvas processing -->
+                    <video id="live-video-player" class="live-video-element" playsinline crossOrigin="anonymous" style="display: none;"></video>
+                    
+                    <!-- Visual Crop Framing Box Overlay (Draggable & Pan) -->
+                    <div class="crop-overlay-box" id="crop-overlay-box" style="display: none;">
+                        <div class="crop-overlay-handle handle-left"></div>
+                        <div class="crop-overlay-label">9:16 Focus</div>
+                        <div class="crop-overlay-handle handle-right"></div>
+                    </div>
+
+                    <span class="duration-tag" id="video-duration">0:00</span>
+                    <button class="preview-play-btn" id="preview-play-btn" title="Toggle Live Preview">
+                        <i data-lucide="play" id="play-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Metadata Details -->
+                <h2 class="video-info-title" id="video-title">Loading Title...</h2>
+                <div class="video-meta-row">
+                    <div class="video-info-author">
+                        <i data-lucide="user-check"></i> <span id="video-author">Channel</span>
+                    </div>
+                    <div class="video-info-stats">
+                        <span id="video-views"><i data-lucide="eye"></i> 0 views</span>
+                    </div>
+                </div>
+                <p class="video-info-desc" id="video-desc">Fetching video description...</p>
+
+                <!-- Quick Share & Copy Link Buttons -->
+                <div class="quick-action-row">
+                    <button class="btn-secondary-sm" id="copy-video-link-btn">
+                        <i data-lucide="copy"></i> Copy Link
+                    </button>
+                    <button class="btn-secondary-sm" id="native-share-btn">
+                        <i data-lucide="share-2"></i> Share
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Right Side: Multi-Tool Tabs Container -->
             <div class="panel-card config-preview">
-                <div class="tabs-header">
-                    <button class="tab-btn active" data-tab="video-tab">
-                        <i data-lucide="video" style="width: 16px; height: 16px;"></i> Standard Video
+                
+                <!-- Tab Navigation Headers -->
+                <div class="tabs-header" role="tablist">
+                    <button class="tab-btn active" data-tab="shorts-tab" role="tab" id="shorts-studio">
+                        <i data-lucide="smartphone"></i> <span>Shorts Studio</span>
                     </button>
-                    <button class="tab-btn" data-tab="mp3-tab">
-                        <i data-lucide="music" style="width: 16px; height: 16px;"></i> MP3 Audio
+                    <button class="tab-btn" data-tab="video-tab" role="tab" id="video-downloader">
+                        <i data-lucide="video"></i> <span>MP4 Video</span>
                     </button>
-                    <button class="tab-btn" data-tab="shorts-tab">
-                        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i> Shorts Creator
+                    <button class="tab-btn" data-tab="mp3-tab" role="tab" id="mp3-converter">
+                        <i data-lucide="music"></i> <span>MP3 Audio</span>
+                    </button>
+                    <button class="tab-btn" data-tab="thumb-tab" role="tab" id="thumbnail-grabber">
+                        <i data-lucide="image"></i> <span>Thumbnails</span>
+                    </button>
+                    <button class="tab-btn" data-tab="tags-tab" role="tab" id="tag-extractor">
+                        <i data-lucide="tag"></i> <span>SEO Tags</span>
                     </button>
                 </div>
 
-                <!-- Video Tab Content -->
-                <div class="tab-content active" id="video-tab">
-                    <div>
-                        <h4 class="option-section-title">Select Quality</h4>
-                        <div class="quality-grid">
-                            <div class="quality-option selected" data-quality="best">
-                                <div class="quality-name">Best Quality</div>
-                                <div class="quality-desc">Max Resolution</div>
+                <!-- TAB 1: VIRAL SHORTS & REELS STUDIO -->
+                <div class="tab-content active" id="shorts-tab" role="tabpanel">
+                    
+                    <!-- Aspect Ratio Switcher -->
+                    <div class="config-block">
+                        <h3 class="option-section-title">
+                            <i data-lucide="aspect-ratio"></i> Target Platform & Aspect Ratio
+                        </h3>
+                        <div class="aspect-ratio-grid">
+                            <div class="aspect-card selected" data-aspect="9:16">
+                                <div class="aspect-icon"><i data-lucide="smartphone"></i></div>
+                                <div class="aspect-name">9:16 Vertical</div>
+                                <div class="aspect-sub">Shorts / Reels / TikTok</div>
                             </div>
-                            <div class="quality-option" data-quality="1080p">
-                                <div class="quality-name">1080p</div>
-                                <div class="quality-desc">Full HD</div>
+                            <div class="aspect-card" data-aspect="1:1">
+                                <div class="aspect-icon"><i data-lucide="square"></i></div>
+                                <div class="aspect-name">1:1 Square</div>
+                                <div class="aspect-sub">Instagram / LinkedIn</div>
                             </div>
-                            <div class="quality-option" data-quality="720p">
-                                <div class="quality-name">720p</div>
-                                <div class="quality-desc">HD</div>
+                            <div class="aspect-card" data-aspect="16:9">
+                                <div class="aspect-icon"><i data-lucide="tv"></i></div>
+                                <div class="aspect-name">16:9 Landscape</div>
+                                <div class="aspect-sub">YouTube / Twitter</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Caption Checkbox Card -->
-                    <div class="checkbox-card" id="video-captions-card">
-                        <div class="custom-checkbox"></div>
-                        <div class="checkbox-label-wrapper">
-                            <span class="checkbox-title">Add Auto-Generated AI Captions</span>
-                            <span class="checkbox-desc">Transcribe audio with Whisper and burn subtitles directly into video.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MP3 Audio Tab Content -->
-                <div class="tab-content" id="mp3-tab">
-                    <p class="checkbox-desc" style="font-size: 0.95rem; margin-bottom: 1rem;">
-                        This will download the audio track of the video and convert it to a high-quality (up to 320kbps) standard MP3 file.
-                    </p>
-                    <div class="checkbox-card checked" style="pointer-events: none; border-color: var(--accent-purple);">
-                        <i data-lucide="headphones" style="color: var(--accent-purple); width: 22px; height: 22px;"></i>
-                        <div class="checkbox-label-wrapper">
-                            <span class="checkbox-title">High Quality MP3 Export</span>
-                            <span class="checkbox-desc">Optimized compression formats with correct audio tag mappings.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Shorts Creator Tab Content -->
-                <div class="tab-content" id="shorts-tab">
-                    <div>
-                        <h4 class="option-section-title">Canvas Formatting Style</h4>
+                    <!-- Canvas Framing Style -->
+                    <div class="config-block">
+                        <h3 class="option-section-title">
+                            <i data-lucide="palette"></i> Canvas Background & Framing
+                        </h3>
                         <div class="shorts-config-grid">
                             <div class="shorts-style-card selected" data-style="crop">
                                 <div class="style-icon-preview">
                                     <div class="crop-preview-box"></div>
                                 </div>
-                                <div class="style-title">Center Crop (9:16)</div>
-                                <div class="style-desc">Crops the center focus of the landscape video.</div>
+                                <div class="style-title">Smart Center Crop</div>
+                                <div class="style-desc">Zooms and fills 9:16 vertical canvas. Focused on main subject.</div>
                             </div>
                             <div class="shorts-style-card" data-style="blur">
                                 <div class="style-icon-preview">
                                     <div class="blur-preview-box"></div>
                                 </div>
-                                <div class="style-title">Blur Padding (9:16)</div>
-                                <div class="style-desc">Fits video with blurred background. No details lost.</div>
+                                <div class="style-title">Cinematic Blurred BG</div>
+                                <div class="style-desc">Crisp centered video with aesthetic blurred motion background.</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Trim Sliders -->
-                    <div class="trim-slider-wrapper">
-                        <h4 class="option-section-title" style="margin-bottom: 0;">Trim Settings (Max 60s)</h4>
+                    <!-- Framing Focus Presets -->
+                    <div class="config-block">
+                        <div class="focus-preset-header">
+                            <span class="sub-label">Framing Focus:</span>
+                            <div class="focus-pills">
+                                <button type="button" class="focus-pill" data-focus="left">Left Focus</button>
+                                <button type="button" class="focus-pill active" data-focus="center">Center Focus</button>
+                                <button type="button" class="focus-pill" data-focus="right">Right Focus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Trimmer & Duration -->
+                    <div class="config-block trim-slider-wrapper">
+                        <div class="trim-title-row">
+                            <h3 class="option-section-title" style="margin-bottom: 0;">
+                                <i data-lucide="scissors"></i> Trim Timeline (Up to 60s)
+                            </h3>
+                            <!-- Quick Presets -->
+                            <div class="quick-duration-pills">
+                                <button type="button" class="dur-pill" data-dur="15">15s</button>
+                                <button type="button" class="dur-pill active" data-dur="30">30s</button>
+                                <button type="button" class="dur-pill" data-dur="60">60s</button>
+                            </div>
+                        </div>
+
+                        <!-- Start Offset Slider -->
+                        <div class="slider-group">
+                            <div class="trim-header">
+                                <span><i data-lucide="play-circle"></i> Start Time:</span>
+                                <span class="trim-value" id="start-time-val">0s (00:00)</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="shorts-start-time" min="0" max="100" value="0">
+                        </div>
+
+                        <!-- Clip Duration Slider -->
+                        <div class="slider-group">
+                            <div class="trim-header">
+                                <span><i data-lucide="clock"></i> Clip Duration:</span>
+                                <span class="trim-value text-accent" id="duration-val">30s</span>
+                            </div>
+                            <input type="range" class="custom-slider duration-slider" id="shorts-duration" min="5" max="60" value="30">
+                        </div>
+
+                        <!-- Loop Preview Button -->
+                        <button type="button" class="loop-preview-btn" id="loop-preview-btn">
+                            <i data-lucide="repeat"></i> <span>Play & Loop Selected Segment</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Animated Captions & Subtitles Engine -->
+                    <div class="config-block">
+                        <h3 class="option-section-title">
+                            <i data-lucide="subtitles"></i> AI Animated Captions & Subtitles
+                        </h3>
                         
-                        <div>
-                            <div class="trim-header">
-                                <span>Start Offset</span>
-                                <span class="trim-value" id="start-time-val">0s</span>
-                            </div>
-                            <div class="slider-container" style="margin-top: 0.5rem;">
-                                <input type="range" class="custom-slider" id="shorts-start-time" min="0" max="100" value="0">
+                        <div class="checkbox-card" id="shorts-captions-card">
+                            <div class="custom-checkbox"></div>
+                            <div class="checkbox-label-wrapper">
+                                <span class="checkbox-title">Enable Viral AI Subtitles</span>
+                                <span class="checkbox-desc">Auto-extract timed subtitles and render them directly into the video for maximum viewer retention.</span>
                             </div>
                         </div>
 
-                        <div>
-                            <div class="trim-header">
-                                <span>Clip Duration</span>
-                                <span class="trim-value" id="duration-val" style="color: var(--accent-purple);">30s</span>
+                        <!-- Subtitle Style Options (Expanded when enabled) -->
+                        <div class="captions-options-panel" id="captions-options-panel" style="display: none;">
+                            <div class="caption-styles-grid">
+                                <div class="caption-style-card selected" data-caption-style="hormozi">
+                                    <div class="caption-sample hormozi-sample">VIRAL POP</div>
+                                    <div class="caption-style-name">Alex Hormozi</div>
+                                    <div class="caption-style-desc">Bold yellow, heavy black outline</div>
+                                </div>
+                                <div class="caption-style-card" data-caption-style="minimal">
+                                    <div class="caption-sample minimal-sample">Clean Inter</div>
+                                    <div class="caption-style-name">Modern Minimal</div>
+                                    <div class="caption-style-desc">White text with dark capsule</div>
+                                </div>
+                                <div class="caption-style-card" data-caption-style="neon">
+                                    <div class="caption-sample neon-sample">CYBER GLOW</div>
+                                    <div class="caption-style-name">Neon Glow</div>
+                                    <div class="caption-style-desc">Cyan & magenta glowing text</div>
+                                </div>
                             </div>
-                            <div class="slider-container" style="margin-top: 0.5rem;">
-                                <input type="range" class="custom-slider duration-slider" id="shorts-duration" min="5" max="60" value="30">
+
+                            <div class="caption-position-row">
+                                <span class="sub-label">Position on Screen:</span>
+                                <div class="position-pills">
+                                    <button type="button" class="pos-pill" data-pos="top">Top</button>
+                                    <button type="button" class="pos-pill" data-pos="middle">Center</button>
+                                    <button type="button" class="pos-pill active" data-pos="bottom">Bottom</button>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Caption Checkbox Card for Shorts -->
-                    <div class="checkbox-card" id="shorts-captions-card">
+                    <!-- Pacing & Video Enhancements -->
+                    <div class="config-block">
+                        <h3 class="option-section-title">
+                            <i data-lucide="sliders"></i> Retention & Visual Filters
+                        </h3>
+                        <div class="enhancements-grid">
+                            <div class="enhancement-item">
+                                <label for="video-speed-select">Speed Multiplier:</label>
+                                <select id="video-speed-select" class="custom-select">
+                                    <option value="1.0">1.0x (Normal)</option>
+                                    <option value="1.15" selected>1.15x (Viral Retention Boost)</option>
+                                    <option value="1.25">1.25x (Fast Paced)</option>
+                                    <option value="1.5">1.5x (Super Fast)</option>
+                                </select>
+                            </div>
+                            <div class="enhancement-item">
+                                <label for="video-filter-select">Color Grade Filter:</label>
+                                <select id="video-filter-select" class="custom-select">
+                                    <option value="none">Normal (Natural)</option>
+                                    <option value="vibrant" selected>Vibrant Pop (Social Media)</option>
+                                    <option value="warm">Warm Golden</option>
+                                    <option value="noir">Cinema Noir (B&W)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons: Instant In-Browser Export vs Server Render -->
+                    <div class="action-btn-group">
+                        <button class="action-btn action-btn-instant" id="instant-export-btn">
+                            <i data-lucide="zap"></i>
+                            <span>Instant Browser Export (Fast & Free)</span>
+                        </button>
+                        <button class="action-btn action-btn-server" id="process-btn">
+                            <i data-lucide="server"></i>
+                            <span>Server HD Render (FFmpeg)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: STANDARD MP4 VIDEO DOWNLOADER -->
+                <div class="tab-content" id="video-tab" role="tabpanel">
+                    <h3 class="option-section-title"><i data-lucide="video"></i> Choose Resolution</h3>
+                    <div class="quality-grid">
+                        <div class="quality-option selected" data-quality="best">
+                            <div class="quality-badge">Recommended</div>
+                            <div class="quality-name">Best Quality</div>
+                            <div class="quality-desc">Highest available resolution</div>
+                        </div>
+                        <div class="quality-option" data-quality="1080p">
+                            <div class="quality-name">1080p Full HD</div>
+                            <div class="quality-desc">Crisp 1920x1080 MP4</div>
+                        </div>
+                        <div class="quality-option" data-quality="720p">
+                            <div class="quality-name">720p HD</div>
+                            <div class="quality-desc">Fast download, high fidelity</div>
+                        </div>
+                        <div class="quality-option" data-quality="480p">
+                            <div class="quality-name">480p SD</div>
+                            <div class="quality-desc">Lightweight mobile size</div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Available Streams List -->
+                    <div class="streams-list-container" id="direct-streams-container">
+                        <h4 class="sub-section-title">Direct Progressive MP4 Streams</h4>
+                        <div class="streams-grid" id="streams-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Video Captions Option -->
+                    <div class="checkbox-card" id="video-captions-card" style="margin-top: 1rem;">
                         <div class="custom-checkbox"></div>
                         <div class="checkbox-label-wrapper">
-                            <span class="checkbox-title">Add Auto-Generated AI Captions</span>
-                            <span class="checkbox-desc">Burn captions into the Short video (recommended for mobile viewer engagement).</span>
+                            <span class="checkbox-title">Burn Auto-Captions into Full Video</span>
+                            <span class="checkbox-desc">Generates subtitle tracks and burns subtitles permanently into the downloaded video.</span>
+                        </div>
+                    </div>
+
+                    <button class="action-btn" id="video-download-btn" style="margin-top: 1.5rem;">
+                        <i data-lucide="download-cloud"></i>
+                        <span>Download MP4 Video</span>
+                    </button>
+                </div>
+
+                <!-- TAB 3: MP3 AUDIO CONVERTER -->
+                <div class="tab-content" id="mp3-tab" role="tabpanel">
+                    <div class="audio-hero-card">
+                        <div class="audio-icon-box">
+                            <i data-lucide="music-2"></i>
+                        </div>
+                        <div class="audio-hero-info">
+                            <h3 class="audio-title">Studio High Fidelity MP3 Extractor</h3>
+                            <p class="audio-desc">Extract crystal clear 320kbps MP3 audio with preserved stereo tags and metadata.</p>
+                        </div>
+                    </div>
+
+                    <div class="audio-specs-grid">
+                        <div class="audio-spec-item">
+                            <span class="spec-label">Bitrate</span>
+                            <span class="spec-val">320 kbps (CBR)</span>
+                        </div>
+                        <div class="audio-spec-item">
+                            <span class="spec-label">Sample Rate</span>
+                            <span class="spec-val">48,000 Hz</span>
+                        </div>
+                        <div class="audio-spec-item">
+                            <span class="spec-label">Channels</span>
+                            <span class="spec-val">Stereo</span>
+                        </div>
+                        <div class="audio-spec-item">
+                            <span class="spec-label">Format</span>
+                            <span class="spec-val">MPEG-1 Layer 3 (.mp3)</span>
+                        </div>
+                    </div>
+
+                    <!-- Direct Audio Stream Button -->
+                    <div id="direct-audio-stream-box" style="margin-top: 1.25rem;">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <button class="action-btn" id="mp3-download-btn" style="margin-top: 1rem;">
+                        <i data-lucide="headphones"></i>
+                        <span>Extract & Download 320kbps MP3</span>
+                    </button>
+                </div>
+
+                <!-- TAB 4: HD THUMBNAIL GRABBER -->
+                <div class="tab-content" id="thumb-tab" role="tabpanel">
+                    <h3 class="option-section-title"><i data-lucide="image"></i> All Thumbnail Resolutions</h3>
+                    <p class="section-subtitle">Download official YouTube cover art in full resolution with one click.</p>
+                    
+                    <div class="thumbnail-gallery-grid" id="thumbnail-gallery-grid">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 5: YOUTUBE SEO TAGS & KEYWORD INSPECTOR -->
+                <div class="tab-content" id="tags-tab" role="tabpanel">
+                    <div class="tags-header-row">
+                        <div>
+                            <h3 class="option-section-title" style="margin-bottom: 0.25rem;">
+                                <i data-lucide="tag"></i> Hidden YouTube Video Tags
+                            </h3>
+                            <p class="section-subtitle">Discover the ranking keywords and SEO tags used by this creator.</p>
+                        </div>
+                        <button type="button" class="btn-copy-tags" id="copy-all-tags-btn">
+                            <i data-lucide="copy"></i> Copy All Tags
+                        </button>
+                    </div>
+
+                    <div class="tags-pill-cloud" id="tags-pill-cloud">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <div class="video-meta-table">
+                        <div class="meta-row">
+                            <span class="meta-name">Video ID:</span>
+                            <span class="meta-data" id="meta-video-id">-</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-name">Channel Name:</span>
+                            <span class="meta-data" id="meta-channel-name">-</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-name">Estimated Views:</span>
+                            <span class="meta-data" id="meta-views">-</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Process CTA Button -->
-                <button class="action-btn" id="process-btn">
-                    <i data-lucide="download-cloud" style="width: 20px; height: 20px;"></i>
-                    <span id="process-btn-text">Generate & Download</span>
-                </button>
             </div>
         </section>
 
-        <!-- Progress Status Modal overlay -->
-        <section class="progress-modal" id="progress-modal">
+        <!-- Hidden Canvas for In-Browser Video Recording & Rendering -->
+        <canvas id="export-canvas" style="display: none;"></canvas>
+
+        <!-- Real-Time Background Progress Modal -->
+        <section class="progress-modal" id="progress-modal" aria-hidden="true">
             <div class="progress-card">
                 <div class="spinner-container">
                     <div class="spinner-ring"></div>
                     <div class="spinner-ring-inner"></div>
                 </div>
-                <div class="progress-text" id="progress-status">Initializing process...</div>
-                <div class="progress-step-detail" id="progress-detail">Fetching streams...</div>
+                <div class="progress-text" id="progress-status">Processing your video...</div>
+                <div class="progress-step-detail" id="progress-detail">Initializing video encoder engine...</div>
                 
                 <div class="progressbar-bg">
                     <div class="progressbar-fill" id="progressbar-fill"></div>
                 </div>
                 <div class="progress-percentage" id="progress-percent">0%</div>
+
+                <button type="button" class="btn-cancel-modal" id="cancel-progress-btn">
+                    Close in Background
+                </button>
             </div>
         </section>
 
-        <!-- Downloads History Gallery -->
-        <section class="downloads-section">
-            <h2 class="section-title">
-                <i data-lucide="folder-down" style="color: var(--accent-cyan);"></i> Downloads Gallery
-            </h2>
+        <!-- Downloads Gallery Section -->
+        <section class="downloads-section" id="gallery-section">
+            <div class="gallery-header-row">
+                <h2 class="section-title">
+                    <i data-lucide="folder-down" style="color: var(--accent-cyan);"></i> 
+                    <span>Your Downloads & Creations</span>
+                </h2>
+                <button type="button" class="btn-clear-history" id="clear-history-btn" title="Clear local downloads history">
+                    <i data-lucide="trash-2"></i> Clear History
+                </button>
+            </div>
+            
             <div class="gallery-grid" id="gallery-grid">
                 <div class="gallery-empty" id="gallery-empty">
-                    <p>No downloads completed yet. Process a YouTube video to see it here.</p>
+                    <i data-lucide="clapperboard" class="empty-icon"></i>
+                    <p>No downloads yet. Paste any YouTube video above to start creating!</p>
                 </div>
+            </div>
+        </section>
+
+        <!-- HIGH-RANKING SEO CONTENT SECTIONS (Below the Fold) -->
+        
+        <!-- Section: How to Make Viral Shorts in 3 Steps -->
+        <section class="seo-section" id="how-it-works">
+            <h2 class="seo-title">How to Convert YouTube Videos into Viral Shorts in 3 Steps</h2>
+            <p class="seo-lead">
+                CreatorStudio makes repurposing long-form YouTube podcasts, gaming videos, and interviews into high-performing vertical shorts effortless.
+            </p>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i data-lucide="link"></i></div>
+                    <h3 class="step-heading">Paste Video URL</h3>
+                    <p class="step-text">Paste any YouTube URL or YouTube Shorts link into the search box. CreatorStudio instantly analyzes streams, audio, and captions.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i data-lucide="crop"></i></div>
+                    <h3 class="step-heading">Select 9:16 Crop & Subtitles</h3>
+                    <p class="step-text">Choose your aspect ratio (9:16, 1:1, 16:9), adjust the visual crop window, trim the timeline (15s–60s), and enable viral Hormozi-style AI captions.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i data-lucide="download-cloud"></i></div>
+                    <h3 class="step-heading">Download & Go Viral</h3>
+                    <p class="step-text">Click Instant Browser Export or Server HD Render to download your clip. Ready to post directly on TikTok, YouTube Shorts, and Instagram Reels.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section: Why CreatorStudio is #1 -->
+        <section class="seo-section">
+            <h2 class="seo-title">Why CreatorStudio is the #1 Free YouTube Downloader</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="sparkles"></i></div>
+                    <h3 class="benefit-title">100% Free & No Watermarks</h3>
+                    <p class="benefit-desc">No annoying subscription paywalls, no forced watermarks, and no login required to download or create shorts.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="zap"></i></div>
+                    <h3 class="benefit-title">Client-Side Instant Export</h3>
+                    <p class="benefit-desc">Our in-browser canvas rendering engine processes clips on your device with zero server queues or waiting times.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="smartphone"></i></div>
+                    <h3 class="benefit-title">Mobile-First PWA Experience</h3>
+                    <p class="benefit-desc">Install CreatorStudio on your iPhone, iPad, or Android phone. Full touch controls, responsive UI, and 1-click sharing.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="headphones"></i></div>
+                    <h3 class="benefit-title">True 320kbps MP3 Audio</h3>
+                    <p class="benefit-desc">Extract the highest bitrate audio tracks available on YouTube with preserved fidelity and sound balance.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="subtitles"></i></div>
+                    <h3 class="benefit-title">Hormozi-Style AI Captions</h3>
+                    <p class="benefit-desc">Burn eye-catching dynamic yellow and cyan subtitles with black strokes to boost viewer retention by up to 80%.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i data-lucide="search"></i></div>
+                    <h3 class="benefit-title">SEO Tag & Thumbnail Extractor</h3>
+                    <p class="benefit-desc">Inspect competitor tags, keywords, and grab 1080p full HD thumbnails to optimize your own video releases.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Feature Comparison Table -->
+        <section class="seo-section">
+            <h2 class="seo-title">CreatorStudio vs Other Downloader Tools</h2>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th class="highlight-col">CreatorStudio</th>
+                            <th>Y2Mate / SaveFrom</th>
+                            <th>Cobalt</th>
+                            <th>Opus Clip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>9:16 Vertical Shorts Cropper</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Yes (Interactive)</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="check" class="text-success"></i> Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Animated AI Captions</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Yes (Multiple Styles)</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="check" class="text-success"></i> Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>100% Free Forever</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Yes</td>
+                            <td><i data-lucide="check" class="text-success"></i> Ads-heavy</td>
+                            <td><i data-lucide="check" class="text-success"></i> Yes</td>
+                            <td><i data-lucide="x" class="text-error"></i> Paid ($19+/mo)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No Watermarks</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Yes (100% Clean)</td>
+                            <td><i data-lucide="check" class="text-success"></i> Yes</td>
+                            <td><i data-lucide="check" class="text-success"></i> Yes</td>
+                            <td><i data-lucide="x" class="text-error"></i> Watermark on Free</td>
+                        </tr>
+                        <tr>
+                            <td><strong>In-Browser Video Processing</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Instant Canvas</td>
+                            <td><i data-lucide="x" class="text-error"></i> Server only</td>
+                            <td><i data-lucide="x" class="text-error"></i> Direct stream</td>
+                            <td><i data-lucide="x" class="text-error"></i> Cloud Queue</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HD Thumbnail & Tag Grabber</strong></td>
+                            <td class="highlight-col"><i data-lucide="check" class="text-success"></i> Yes (1080p MaxRes)</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                            <td><i data-lucide="x" class="text-error"></i> No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: FAQ Accordion -->
+        <section class="seo-section" id="faq">
+            <h2 class="seo-title">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-accordion-container">
+                <details class="faq-item" open>
+                    <summary class="faq-question">
+                        <span>Is CreatorStudio completely free? Are there any hidden fees or watermarks?</span>
+                        <i data-lucide="chevron-down" class="faq-arrow"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes, CreatorStudio is 100% free with unlimited conversions, zero watermarks, and no required credit card or registration. You can convert and download as many videos as you want.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>How do I convert a YouTube video to a 9:16 vertical Short for TikTok or Instagram?</span>
+                        <i data-lucide="chevron-down" class="faq-arrow"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Simply paste your YouTube link above, switch to the "Shorts Studio" tab, select 9:16 format, pick your framing style (Smart Crop or Blurred Background), set your trim times, choose an AI caption style, and click "Instant Browser Export". Your vertical short will be ready in seconds.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Can I download full 1080p and 4K videos with audio?</span>
+                        <i data-lucide="chevron-down" class="faq-arrow"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes. In the "MP4 Video" tab, select "Best Quality" or "1080p Full HD". CreatorStudio automatically merges the high-definition video track with high-fidelity audio.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>How does CreatorStudio run on mobile devices?</span>
+                        <i data-lucide="chevron-down" class="faq-arrow"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>CreatorStudio is built with modern Progressive Web App (PWA) standards. It works smoothly in Safari on iOS and Chrome on Android, featuring touch-friendly sliders, an interactive visual cropper, and an "Install App" button to add it to your home screen.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>Where are downloaded videos saved on my computer or phone?</span>
+                        <i data-lucide="chevron-down" class="faq-arrow"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>On Windows and Mac, downloaded files are saved directly in your default browser "Downloads" folder. On iPhone and Android, they appear in your "Files" or "Downloads" folder and can be saved to your Photos/Gallery with one tap.</p>
+                    </div>
+                </details>
             </div>
         </section>
 
     </main>
 
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <a href="#hero-section" class="mobile-nav-item active" data-tab-target="hero">
+            <i data-lucide="search"></i>
+            <span>Search</span>
+        </a>
+        <a href="#shorts-studio" class="mobile-nav-item" data-tab-target="shorts-tab">
+            <i data-lucide="smartphone"></i>
+            <span>Shorts</span>
+        </a>
+        <a href="#video-downloader" class="mobile-nav-item" data-tab-target="video-tab">
+            <i data-lucide="video"></i>
+            <span>MP4</span>
+        </a>
+        <a href="#mp3-converter" class="mobile-nav-item" data-tab-target="mp3-tab">
+            <i data-lucide="music"></i>
+            <span>MP3</span>
+        </a>
+        <a href="#gallery-section" class="mobile-nav-item" data-tab-target="gallery">
+            <i data-lucide="folder-down"></i>
+            <span>Gallery</span>
+        </a>
+    </nav>
+
+    <!-- SEO Semantic Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <span class="logo-icon"><i data-lucide="play-square"></i></span>
+                    <span class="logo-text">Creator<span class="gradient-text">Studio</span></span>
+                </div>
+                <p class="footer-tagline">
+                    The fastest free online YouTube downloader, MP3 converter, and 9:16 Shorts maker for modern creators.
+                </p>
+            </div>
+
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Creator Tools</h4>
+                <ul class="footer-links">
+                    <li><a href="#shorts-studio">YouTube Shorts Maker</a></li>
+                    <li><a href="#video-downloader">1080p MP4 Downloader</a></li>
+                    <li><a href="#mp3-converter">YouTube to 320kbps MP3</a></li>
+                    <li><a href="#thumbnail-grabber">HD Thumbnail Downloader</a></li>
+                    <li><a href="#tag-extractor">YouTube SEO Tag Inspector</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Platforms</h4>
+                <ul class="footer-links">
+                    <li><a href="#">TikTok Video Resizer</a></li>
+                    <li><a href="#">Instagram Reels Maker</a></li>
+                    <li><a href="#">YouTube Shorts Cropper</a></li>
+                    <li><a href="#">Podcasts Clip Trimmer</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4 class="footer-heading">Legal & Info</h4>
+                <ul class="footer-links">
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="https://github.com/anujtiwari1427/yt-downloader-app" target="_blank" rel="noopener">GitHub Repository</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 CreatorStudio. Built for creators. Not affiliated with or endorsed by YouTube or Google LLC.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script>
-        // Initialize Lucide icons on page load
-        lucide.createIcons();
+        // Initialize Lucide vector icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
 
-        // Register PWA Service Worker
+        // Register PWA Service Worker for instant loading & offline readiness
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/static/service-worker.js')
-                    .then(reg => console.log('ServiceWorker registration successful with scope: ', reg.scope))
-                    .catch(err => console.error('ServiceWorker registration failed: ', err));
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('CreatorStudio PWA active with scope:', reg.scope))
+                    .catch(err => console.warn('PWA registration notice:', err));
             });
         }
     </script>

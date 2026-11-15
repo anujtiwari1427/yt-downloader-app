@@ -1,0 +1,8 @@
+Flask>=3.0.0
+gunicorn>=22.0.0
+Werkzeug>=3.0.0
+yt-dlp>=2025.1.15
+requests>=2.31.0
+urllib3>=2.0.0
+faster-whisper>=1.0.0
+pywebview>=5.0.0

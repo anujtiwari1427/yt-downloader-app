@@ -4,18 +4,24 @@ import sys
 def get_app_dir():
     """
     Returns the directory where application data should be stored.
+    On Vercel or cloud serverless environments, writable storage is restricted to /tmp.
     If the application is packaged (frozen) via PyInstaller, it stores data in the user's home directory.
     Otherwise, it stores data in the local project directory.
     """
-    if getattr(sys, 'frozen', False):
-        # We are running in a bundle, use a persistent directory in the user's home folder
+    if os.getenv('VERCEL') or os.getenv('AWS_LAMBDA_FUNCTION_NAME'):
+        app_dir = '/tmp'
+    elif getattr(sys, 'frozen', False):
         user_home = os.path.expanduser('~')
         app_dir = os.path.join(user_home, 'CreatorStudio')
     else:
-        # Development mode, use local workspace folder
         app_dir = os.path.dirname(os.path.abspath(__file__))
         
-    os.makedirs(app_dir, exist_ok=True)
+    try:
+        os.makedirs(app_dir, exist_ok=True)
+    except Exception:
+        app_dir = '/tmp' if os.name != 'nt' else os.environ.get('TEMP', '.')
+        os.makedirs(app_dir, exist_ok=True)
+        
     return app_dir
 
 def get_binary_path(binary_name):

@@ -1,0 +1,14 @@
+import sys
+import os
+
+# Add root directory to path so imports work seamlessly on Vercel serverless
+current_dir = os.path.dirname(os.path.abspath(__file__))
+parent_dir = os.path.dirname(current_dir)
+if parent_dir not in sys.path:
+    sys.path.insert(0, parent_dir)
+
+from app import app
+
+# Vercel WSGI entry point
+# Expose app for @vercel/python
+handler = app

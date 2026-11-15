@@ -1,6 +1,6 @@
-Flask==3.0.2
-gunicorn==22.0.0
-Werkzeug==3.0.3
+Flask>=3.0.0
+gunicorn>=22.0.0
+Werkzeug>=3.0.0
 yt-dlp>=2025.1.15
-faster-whisper
-pywebview
+requests>=2.31.0
+urllib3>=2.0.0
