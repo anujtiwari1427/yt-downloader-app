@@ -24,3 +24,4 @@ users.db
 
 # Downloaded videos/media
 downloads/
+.vercel

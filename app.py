@@ -9,8 +9,33 @@ from flask import Flask, request, jsonify, render_template, redirect, url_for, s
 from database import create_user, verify_user
 import downloader
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static'),
+    static_url_path='/static'
+)
 app.secret_key = os.getenv('SECRET_KEY', 'creatorstudio_secret_key_8f93a0c4e12d')
+
+# WSGI Middleware to strip Vercel serverless rewrite prefixes (/api/index or /api/index.py)
+class StripVercelPrefixMiddleware:
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
+
+    def __call__(self, environ, start_response):
+        path = environ.get('PATH_INFO', '')
+        for prefix in ('/api/index.py', '/api/index'):
+            if path == prefix:
+                environ['PATH_INFO'] = '/'
+                break
+            elif path.startswith(prefix + '/'):
+                environ['PATH_INFO'] = path[len(prefix):]
+                break
+        return self.wsgi_app(environ, start_response)
+
+app.wsgi_app = StripVercelPrefixMiddleware(app.wsgi_app)
 
 # Enable CORS headers for API routes
 @app.after_request
@@ -22,6 +47,8 @@ def add_cors_headers(response):
 
 # Homepage: Open to all visitors (Guest Mode by default for instant downloads & 100% SEO indexing)
 @app.route('/')
+@app.route('/api/index')
+@app.route('/api/index.py')
 def dashboard():
     username = session.get('username')
     return render_template('dashboard.html', username=username)
