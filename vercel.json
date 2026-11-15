@@ -22,6 +22,14 @@
       "destination": "/static/service-worker.js"
     },
     {
+      "source": "/api/metadata",
+      "destination": "/api/metadata"
+    },
+    {
+      "source": "/api/subtitles",
+      "destination": "/api/subtitles"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/index"
     }

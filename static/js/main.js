@@ -182,11 +182,27 @@ document.addEventListener('DOMContentLoaded', () => {
         searchBtn.innerHTML = `<span class="spinner-inline"></span> Fetching...`;
 
         try {
-            const res = await fetch('/api/metadata', {
+            let res = await fetch('/api/metadata', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ url })
             });
+
+            // Fallback to /metadata if Vercel serverless folder rewrite behaves differently
+            let contentType = res.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                res = await fetch('/metadata', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                contentType = res.headers.get('content-type') || '';
+            }
+
+            if (!contentType.includes('application/json')) {
+                const text = await res.text();
+                throw new Error(`Server returned unexpected format: ${text.substring(0, 120)}`);
+            }
 
             const data = await res.json();
             if (!res.ok || data.error) {
@@ -260,11 +276,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fetch Subtitles
     async function fetchSubtitles(url) {
         try {
-            const res = await fetch('/api/subtitles', {
+            let res = await fetch('/api/subtitles', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ url, lang: 'en' })
             });
+            let contentType = res.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                res = await fetch('/subtitles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, lang: 'en' })
+                });
+            }
             const subData = await res.json();
             subtitleCues = subData.cues || [];
         } catch (e) {

@@ -19,12 +19,19 @@ app = Flask(
 )
 app.secret_key = os.getenv('SECRET_KEY', 'creatorstudio_secret_key_8f93a0c4e12d')
 
-# WSGI Middleware to strip Vercel serverless rewrite prefixes (/api/index or /api/index.py)
+# WSGI Middleware to restore original request path from Vercel headers
 class StripVercelPrefixMiddleware:
     def __init__(self, wsgi_app):
         self.wsgi_app = wsgi_app
 
     def __call__(self, environ, start_response):
+        # Vercel preserves original user request path in HTTP_X_MATCHED_PATH, REQUEST_URI, or RAW_URI
+        matched_path = environ.get('HTTP_X_MATCHED_PATH') or environ.get('REQUEST_URI') or environ.get('RAW_URI')
+        if matched_path:
+            clean_path = matched_path.split('?')[0]
+            if clean_path and clean_path not in ('/api/index', '/api/index.py'):
+                environ['PATH_INFO'] = clean_path
+
         path = environ.get('PATH_INFO', '')
         for prefix in ('/api/index.py', '/api/index'):
             if path == prefix:
@@ -170,6 +177,7 @@ def logout():
 
 # API: Fetch comprehensive video metadata, stream links, thumbnails, tags
 @app.route('/api/metadata', methods=['POST'])
+@app.route('/metadata', methods=['POST'])
 def get_metadata():
     data = request.get_json() or {}
     url = data.get('url')
@@ -183,6 +191,7 @@ def get_metadata():
 
 # API: Fetch YouTube timed captions for browser rendering
 @app.route('/api/subtitles', methods=['POST'])
+@app.route('/subtitles', methods=['POST'])
 def get_subtitles():
     data = request.get_json() or {}
     url = data.get('url')
